@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eagles From India | Digital Supremacy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Bormiolo:ital,wght@0,900;1,900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --accent-red: #ff3c3c;
+            --accent-gold: #ffcc33;
+            --bg-deep: #050505;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+            background: var(--bg-deep);
+            color: #fff;
+        }
+
+        .mesh-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: 
+                radial-gradient(at 0% 0%, hsla(0, 100%, 20%, 0.15) 0, transparent 50%), 
+                radial-gradient(at 100% 0%, hsla(45, 100%, 20%, 0.1) 0, transparent 50%),
+                radial-gradient(at 100% 100%, hsla(0, 100%, 15%, 0.15) 0, transparent 50%),
+                radial-gradient(at 0% 100%, hsla(45, 100%, 15%, 0.1) 0, transparent 50%);
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+        }
+
+        .glass-gold {
+            background: linear-gradient(135deg, rgba(255, 204, 51, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%);
+            border: 1px solid rgba(255, 204, 51, 0.15);
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, #fff, var(--accent-red), var(--accent-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .eagle-silhouette {
+            position: absolute;
+            width: 600px;
+            height: auto;
+            color: rgba(255, 60, 60, 0.03);
+            filter: blur(8px);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        @keyframes flyAcross {
+            0% { transform: translate(-30vw, 40vh) scale(0.6) rotate(10deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translate(130vw, -10vh) scale(1.4) rotate(-5deg); opacity: 0; }
+        }
+
+        .eagle-1 { animation: flyAcross 25s linear infinite; top: 10%; }
+        .eagle-2 { animation: flyAcross 35s linear infinite; animation-delay: 8s; top: 50%; }
+
+        .btn-premium {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .btn-premium::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .btn-premium:hover::before {
+            left: 100%;
+        }
+
+        .btn-premium:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(255, 60, 60, 0.2);
+        }
+
+        @keyframes pulse-gold {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(255, 204, 51, 0.4); }
+            50% { box-shadow: 0 0 20px 0 rgba(255, 204, 51, 0.2); }
+        }
+
+        .pulse-gold {
+            animation: pulse-gold 3s infinite;
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        input, select, textarea {
+            transition: all 0.3s ease;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--accent-red) !important;
+            box-shadow: 0 0 0 2px rgba(255, 60, 60, 0.1);
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.40.0",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react": "https://esm.sh/react@^19.2.4"
+  }
+}
+</script>
+</head>
+<body>
+    <div class="mesh-bg"></div>
+    <div id="root"></div>
+</body>
+</html>

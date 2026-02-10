@@ -1,0 +1,8 @@
+{
+  "name": "Eagles From India",
+  "description": "A comprehensive Social Media Management Platform by Eagles From India, offering Production Services, and automated quote generation for creators.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
